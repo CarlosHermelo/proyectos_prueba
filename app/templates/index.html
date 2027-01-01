@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alta de clientes</title>
+  </head>
+  <body>
+    <form method="post" action="/">
+      <label for="nombre">Nombre del cliente</label>
+      <input id="nombre" name="nombre" autocomplete="off" autofocus>
+    </form>
+    {% if guardado %}<p role="status">Cliente guardado</p>{% endif %}
+    {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+  </body>
+</html>

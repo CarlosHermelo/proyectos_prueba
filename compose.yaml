@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: clientes
+      POSTGRES_PASSWORD: clientes
+      POSTGRES_DB: clientes
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      # Por TCP: durante la inicialización Postgres solo escucha en el socket local.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U clientes -d clientes"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
