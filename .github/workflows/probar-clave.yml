@@ -1,0 +1,17 @@
+name: Probar clave OpenAI
+
+on: workflow_dispatch
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Llamar a la API de OpenAI
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" \
+            https://api.openai.com/v1/models \
+            -H "Authorization: Bearer $OPENAI_API_KEY")
+          echo "Respuesta de OpenAI: $code"
+          test "$code" = "200"
